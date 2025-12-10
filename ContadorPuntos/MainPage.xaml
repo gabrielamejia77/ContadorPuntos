@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+x:Class="ContadorPuntos.MainPage"
+BackgroundColor="{StaticResource Background}">
+
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="18">
+            <Label Text="Contador Pro" FontSize="30" FontAttributes="Bold" HorizontalOptions="Center" />
+
+            <HorizontalStackLayout Spacing="10">
+                <Entry x:Name="EntryTeamA" Placeholder="Nombre Equipo A" HorizontalOptions="FillAndExpand" TextChanged="OnTeamNameChanged" />
+                <Entry x:Name="EntryTeamB" Placeholder="Nombre Equipo B" HorizontalOptions="FillAndExpand" TextChanged="OnTeamNameChanged" />
+            </HorizontalStackLayout>
+
+            <Grid ColumnDefinitions="*,*" RowSpacing="12" ColumnSpacing="12">
+
+                <Frame BackgroundColor="{StaticResource Card}" CornerRadius="20" HasShadow="True" Padding="14" Grid.Column="0">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="{Binding TeamAName}" FontSize="20" FontAttributes="Bold" />
+                        <Label Text="{Binding TeamAScore}" FontSize="56" HorizontalOptions="Center" />
+
+
+                        <HorizontalStackLayout HorizontalOptions="Center" Spacing="8">
+                            <Button Text="-1" WidthRequest="56" Clicked="OnTeamAMinus" BackgroundColor="{StaticResource Danger}" TextColor="White" />
+                            <Button Text="+1" WidthRequest="56" Clicked="OnTeamAPlus" BackgroundColor="{StaticResource Primary}" TextColor="White" />
+                            <Button Text="+2" WidthRequest="56" Clicked="OnTeamAPlus2" BackgroundColor="{StaticResource Accent}" TextColor="White" />
+                            <Button Text="+3" WidthRequest="56" Clicked="OnTeamAPlus3" BackgroundColor="{StaticResource Success}" TextColor="White" />
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Frame BackgroundColor="{StaticResource Card}" CornerRadius="20" HasShadow="True" Padding="14" Grid.Column="1">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="{Binding TeamBName}" FontSize="20" FontAttributes="Bold" />
+                        <Label Text="{Binding TeamBScore}" FontSize="56" HorizontalOptions="Center" />
+
+
+                        <HorizontalStackLayout HorizontalOptions="Center" Spacing="8">
+                            <Button Text="-1" WidthRequest="56" Clicked="OnTeamBMinus" BackgroundColor="{StaticResource Danger}" TextColor="White" />
+                            <Button Text="+1" WidthRequest="56" Clicked="OnTeamBPlus" BackgroundColor="{StaticResource Primary}" TextColor="White" />
+                            <Button Text="+2" WidthRequest="56" Clicked="OnTeamBPlus2" BackgroundColor="{StaticResource Accent}" TextColor="White" />
+                            <Button Text="+3" WidthRequest="56" Clicked="OnTeamBPlus3" BackgroundColor="{StaticResource Success}" TextColor="White" />
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </Frame>
+
+
+            </Grid>
+
+            <HorizontalStackLayout Spacing="12" HorizontalOptions="Center">
+                <Button Text="Reiniciar" Clicked="OnReset" BackgroundColor="#334155" TextColor="White" />
+                <Button Text="Guardar ahora" Clicked="OnSaveNow" BackgroundColor="#0F766E" TextColor="White" />
+            </HorizontalStackLayout>
+
+            <Label Text="Pro tip: toca los botones rápido para ver la animación" FontSize="12" HorizontalOptions="Center" Opacity="0.7" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
+```
